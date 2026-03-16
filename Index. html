@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Fatimaaaaaa</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+font-size:60px;
+margin-top:80px;
+}
+
+h2{
+font-size:40px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:12px;
+background:white;
+color:#ff4b6e;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff4b6e;
+color:white;
+}
+
+#message{
+font-size:24px;
+width:70%;
+margin:auto;
+margin-top:30px;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:28px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-1000px);}
+}
+
+#cake{
+font-size:80px;
+margin-top:20px;
+animation: bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<h2>Fatimaaaaaa 💖</h2>
+
+<div id="cake">🎂</div>
+
+<button onclick="start()">Open Your Surprise 🎁</button>
+
+<p id="message"></p>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f92c9e0d6.mp3?filename=happy-birthday-to-you-piano-version-13976.mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+let text="Fatimaaaaaa, today is your special day. I just want to wish you happiness, smiles and a beautiful life. You are truly special and deserve the best moments in life. 🎂✨";
+let finalText="And one more thing... I made this website specially for you Fatimaaaaaa. I know you don't like anything, but still I did my best. 💖";
+
+function typeText(content, callback){
+let index=0;
+let msg=document.getElementById("message");
+msg.innerHTML="";
+function typing(){
+if(index<content.length){
+msg.innerHTML+=content.charAt(index);
+index++;
+setTimeout(typing,40);
+}else{
+if(callback) setTimeout(callback,2000);
+}
+}
+typing();
+}
+
+function start(){
+document.getElementById("music").play();
+typeText(text,function(){
+typeText(finalText);
+});
+}
+
+// floating hearts
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,300);
+
+// fireworks
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+for(let i=0;i<60;i++){
+ctx.beginPath();
+ctx.arc(x+(Math.random()*100-50),y+(Math.random()*100-50),2,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+}
+}
+setInterval(firework,600);
+
+</script>
+
+</body>
+</html>
